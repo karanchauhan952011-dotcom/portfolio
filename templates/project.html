@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <title>My projects</title>
+</head>
+
+<body>
+
+    <style>
+        * {
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            position: sticky;
+            top: 0;
+            width: 100%;
+            background: #0f172a;
+            color: white;
+            padding: 16px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 600;
+        }
+
+        /* DESKTOP LINKS */
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #38bdf8;
+        }
+
+        /* ===== HAMBURGER ===== */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .hamburger span {
+            width: 26px;
+            height: 3px;
+            background: white;
+            border-radius: 3px;
+        }
+
+        /* ===== MOBILE ===== */
+        @media(max-width:768px) {
+
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 70px;
+                right: 40px;
+                /* 🔥 KEY CHANGE: aligns unader icon */
+                width: 200px;
+                /* small dropdown box */
+                background: #0f172a;
+                flex-direction: column;
+                align-items: flex-start;
+                border-radius: 10px;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+                max-height: 0;
+                overflow: hidden;
+                transition: 0.3s ease;
+                overflow-y: auto;
+            }
+
+            .nav-links a {
+                padding: 12px 18px;
+                width: 100%;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            }
+
+            .nav-links a:last-child {
+                border-bottom: none;
+            }
+
+            .nav-links.active {
+                max-height: 260px;
+                padding: 10px 0;
+            }
+        }
+
+        body {
+            background: #f4f6fb;
+        }
+
+        /* Section */
+        .projects {
+            padding: 70px 10%;
+            background: white;
+            text-align: center;
+        }
+
+        .projects h1 {
+            font-size: 38px;
+            margin-bottom: 40px;
+        }
+
+        /* Grid */
+        .project-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+        }
+
+        /* Card */
+        .project-card {
+            background: #fff;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+            transition: 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+        }
+
+        .project-card h3 {
+            margin-bottom: 10px;
+            color: #007bff;
+        }
+
+        .project-card p {
+            font-size: 15px;
+            color: #555;
+            margin-bottom: 18px;
+        }
+
+        /* Button */
+        .project-card button {
+            padding: 10px 18px;
+            border: none;
+            background: #007bff;
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .project-card button:hover {
+            background: #0056b3;
+        }
+
+        /* Responsive spacing */
+        @media(max-width:768px) {
+            .projects {
+                padding: 60px 7%;
+            }
+
+            #hello {
+            font-size: 12px;
+          }
+        }
+         footer{
+           text-align: center;
+           box-shadow: 0 0 20px #ccc;
+           padding: 20px;
+           font-size: 23px;
+           position: sticky;
+           background: white;
+        }
+
+       
+
+        .gap{
+            margin-top: 166px;
+        }
+    </style>
+
+    <header class="navbar">
+
+        <div class="logo">KaranPortfolio</div>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="/">Home</a>
+            <a href="/about">About</a>
+            <a href="/project">Projects</a>
+            <a href="/contact">Contact</a>
+        </nav>
+
+        <div class="hamburger" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+    </header>
+
+    <section class="projects">
+        <h1>My Projects</h1>
+        <div class="project-container">
+            <div class="project-card">
+                <h3>Weather App</h3>
+                <p>A responsive weather application using API, HTML, CSS, and JavaScript.</p> <button
+                    onclick="showProject('Weather App')">View Details</button>
+            </div>
+            <div class="project-card">
+                <h3>Portfolio Website</h3>
+                <p>A personal developer portfolio built using HTML, CSS, JS, and Flask.</p> <button
+                    onclick="showProject('Portfolio Website')">View Details</button>
+            </div>
+            <div class="project-card">
+                <h3>Student Database System</h3>
+                <p>Java + MySQL system for storing and managing student records.</p> <button
+                    onclick="showProject('Student Database System')">View Details</button>
+            </div>
+        </div>
+     
+    </section>
+
+    <div class="gap">
+
+    </div>
+
+       <footer>
+            <span id="hello">&copy; Thanks for Visiting my Portfolio Website</span>
+        </footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById("navLinks").classList.toggle("active");
+        }
+        function showProject(name) { alert(name + " details page will be added soon!"); }
+    </script>
+</body>
+
+</html>

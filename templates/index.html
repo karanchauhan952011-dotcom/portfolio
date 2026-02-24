@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <title>Modern Navbar</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            height: 200vh;
+            transition: 0.5s;
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            position: sticky;
+            top: 0;
+            width: 100%;
+            background: #0f172a;
+            color: white;
+            padding: 16px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 600;
+        }
+
+        /* DESKTOP LINKS */
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #38bdf8;
+        }
+
+        /* ===== HAMBURGER ===== */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .hamburger span {
+            width: 26px;
+            height: 3px;
+            background: white;
+            border-radius: 3px;
+        }
+
+        /* ===== MOBILE ===== */
+        @media(max-width:768px) {
+
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 70px;
+                right: 40px;
+                /* 🔥 KEY CHANGE: aligns unader icon */
+                width: 200px;
+                /* small dropdown box */
+                background: #0f172a;
+                flex-direction: column;
+                align-items: flex-start;
+                border-radius: 10px;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+                max-height: 0;
+                overflow: hidden;
+                transition: 0.3s ease;
+                overflow-y: auto;
+            }
+
+            .nav-links a {
+                padding: 12px 18px;
+                width: 100%;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            }
+
+            .nav-links a:last-child {
+                border-bottom: none;
+            }
+
+            .nav-links.active {
+                max-height: 260px;
+                padding: 10px 0;
+            }
+
+            .container1 img {
+                width: 200px;
+            }
+
+            .container2 h1 {
+                font-size: 160px;
+            }
+
+            .main-container {
+                flex-direction: column;
+                text-align: center;
+                padding: 20px;
+            }
+
+            .container1 {
+                width: 100%;
+            }
+        }
+
+        .container2 img {
+            width: 100%;
+            max-width: 500px;
+            height: auto;
+        }
+
+
+        .container1 {
+            width: 50%;
+        }
+
+
+        .main-container {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            min-height: 40vh;
+            flex-wrap: wrap;
+        }
+
+
+
+        .container1 h1,
+        h2 {
+            gap: 10px;
+            margin: 5px;
+        }
+
+        .container1:nth-child(2) {
+            font-size: 35px;
+        }
+
+
+        #element {
+            font-size: 30px;
+            color: #0f172a;
+            font-weight: bolder;
+        }
+
+        .firstp {
+            color: #007bff;
+        }
+
+        .fa-brands {
+            font-size: 34px;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .icon-container {
+            margin-top: 10px;
+        }
+
+        .btn-container {
+            margin-top: 15px;
+
+        }
+
+        .btn-container button {
+            font-size: 25px;
+            cursor: pointer;
+        }
+
+
+        .btn-container .btn1 {
+            padding: 0.5em 2em;
+            color: #0f172a;
+            background: white;
+            border: 1px solid #0f172a;
+            font-weight: bolder;
+            border-radius: 5px;
+        }
+
+        .btn-container .btn2 {
+            padding: 0.5em 2em;
+            color: white;
+            background: #0f172a;
+            font-weight: bolder;
+            border-radius: 5px;
+            border: 1px solid white;
+            transition: 0.5s;
+
+        }
+
+        .btn2 a {
+            text-decoration: none;
+            color: white;
+        }
+
+
+
+        .btn-container .btn2:hover {
+            background-color: white;
+            border: 1px solid #0f172a;
+            color: #0f172a;
+        }
+
+        .btn2:hover a {
+            color: black;
+        }
+
+        @media(max-width=768) {
+            .btn-container button {
+                font-size: 13px;
+                display: none;
+            }
+        }
+
+        .content1 {
+            width: 450px;
+
+        }
+
+        .content2 {
+            width: 600px;
+            padding: 10px;
+
+        }
+
+        .more {
+
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .more .content2 p {
+            font-size: 25px;
+        }
+
+        .text {
+            margin-top: 300px;
+            text-align: center;
+            font-size: 34px;
+        }
+
+        .text-s {
+            text-align: center;
+            margin-top: 200px;
+            font-size: 30px;
+        }
+
+        .container11 {
+            box-shadow: 0 0 20px #ccc;
+            border-radius: 10px;
+            width: 400px;
+        }
+
+        .container22 {
+            box-shadow: 0 0 20px #ccc;
+            border-radius: 10px;
+            width: 400px;
+        }
+
+        .container33 {
+            box-shadow: 0 0 20px #ccc;
+            border-radius: 10px;
+            width: 400px;
+        }
+
+        .skills {
+            display: flex;
+            justify-content: space-evenly;
+            flex-wrap: wrap;
+        }
+
+        .cont {
+            padding: 35px;
+        }
+
+        .button-container {
+            margin-top: 5px;
+        }
+
+        .button-container button {
+            color: #0f172a;
+            border: 2px solid #0f172a;
+            background: white;
+            font-weight: bolder;
+            font-size: 18px;
+            padding: 0.5em 2em;
+            cursor: pointer;
+            transition: 0.5s;
+        }
+
+        .button-container button:hover {
+            background-color: #0f172a;
+            color: white;
+        }
+
+        .text-P {
+            margin-top: 200px;
+            text-align: center;
+            font-size: 34px;
+        }
+
+        #element {
+            animation-iteration-count: infinite;
+        }
+
+        .container11:hover {
+            background: black;
+            color: white;
+            transition: 0.5s;
+        }
+
+        .container22:hover {
+            background: black;
+            color: white;
+            transition: 0.5s;
+        }
+
+        .container33:hover {
+            background: black;
+            color: white;
+            transition: 0.5s;
+        }
+
+        @media (max-width:768px) {
+            .skills {
+                flex-wrap: nowrap;
+                flex-direction: column;
+                align-items: center;
+                gap: 100px;
+            }
+
+            .text-P h1 {
+                font-size: 30px;
+            }
+
+            .container1 {
+                width: 80%;
+            }
+
+
+            .more {
+
+                flex-wrap: nowrap;
+                flex-direction: column;
+                gap: 10px;
+                width: 300px;
+                justify-content: center;
+                align-items: center;
+            }
+
+            .more img {
+                width: 200px;
+            }
+
+
+
+            .main-container {
+                flex-wrap: nowrap;
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .more .content2 p {
+                font-size: 12px;
+            }
+
+            .content1 {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                width: 50%;
+            }
+
+            .content2 {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                flex-direction: column;
+            }
+
+            .content2 p {
+                text-align: center;
+            }
+
+            .content2 {
+                max-width: 100%;
+            }
+
+            .cont {
+                width: 280px;
+            }
+
+            .cont img {
+                width: 100px;
+            }
+
+
+        }
+
+        .programming-L h1 {
+            text-align: center;
+        }
+
+        .mysql {
+            width: 100px;
+        }
+
+        .python {
+            width: 100px;
+        }
+
+        .css {
+            width: 100px;
+        }
+
+        .cpp {
+            width: 100px;
+        }
+
+        .c {
+            width: 100px;
+        }
+
+        .html {
+            width: 100px;
+        }
+
+        .java {
+            width: 100px;
+        }
+
+        .js {
+            width: 100px;
+        }
+
+        .bar-container {
+            width: 50%;
+            height: 20px;
+            background-color: #0f172a;
+        }
+
+        .language {
+            display: flex;
+            justify-content: space-evenly;
+            align-items: center;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .bar {
+
+            width: 100%;
+            height: 20px;
+        }
+
+        .bar-container {
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            border-bottom-right-radius: 50px;
+            border-top-right-radius: 50px;
+        }
+
+        #html {
+            width: 80%;
+            background: rgb(245, 116, 69);
+        }
+
+        #css {
+            width: 70%;
+            background: #007bff;
+        }
+
+        #js {
+            width: 40%;
+            background: yellow;
+        }
+
+        #c {
+            width: 70%;
+            background-color: blue;
+        }
+
+        #cpp {
+            width: 68%;
+            background: blue;
+        }
+
+        #java {
+            width: 50%;
+            background: crimson;
+        }
+
+        #mysql {
+            width: 90%;
+            background: #38bdf8;
+        }
+
+        #python {
+            width: 88%;
+            background: linear-gradient(to right, yellow, #007bff);
+        }
+
+        .bar {
+            border-bottom-right-radius: 50px;
+            border-top-right-radius: 50px;
+        }
+
+        footer {
+            text-align: center;
+            box-shadow: 0 0 20px #ccc;
+            padding: 20px;
+            font-size: 23px;
+            position: sticky;
+            bottom: 0;
+            background: white;
+        }
+
+        @media (max-width:768px) {
+            #hello {
+                font-size: 12px;
+            }
+        }
+
+        #change {
+            width: 30px;
+            height: 30px;
+            font-size: 15px;
+            border-radius: 50%;
+        }
+
+        #change {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="navbar">
+
+        <div class="logo">KaranPortfolio</div>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="/">Home</a>
+            <a href="/about">About</a>
+            <a href="/project">Projects</a>
+            <a href="/contact">Contact</a>
+            <button id="change"></button></a>
+        </nav>
+
+        <div class="hamburger" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+    </header>
+    <div class="main-container">
+        <div class="container1">
+            <h1>Hello it's me</h1>
+            <h1>I am Karan</h1>
+            <h2>Full-Stack Developer</h2>
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Dolor velit cum tempore ducimus ea aspernatur
+                !</p>
+            <span id="element"></span>
+            <div class="icon-container">
+                <i class="fa-brands fa-instagram"></i>
+                <i class="fa-brands fa-twitter"></i>
+                <i class="fa-brands fa-facebook"></i>
+                <i class="fa-brands fa-github"></i>
+                <i class="fa-brands fa-google"></i>
+            </div>
+
+            <div class="btn-container">
+                <button class="btn1">Follow</button>
+                <button class="btn2"><a href="/about">Discover</button></a>
+            </div>
+        </div>
+        <div class="container2">
+            <img src="{{ url_for('static', filename='new.png') }}" alt="image">
+        </div>
+    </div>
+
+    <div class="text">
+        <h1>About me</h1>
+    </div>
+
+    <div class="more">
+
+        <div class="content1">
+            <img src="{{ url_for('static', filename='me.avif') }}" alt="image" width="400px">
+        </div>
+        <div class="content2">
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Reiciendis eius vitae placeat. Id tempora enim
+                ipsam distinctio excepturi nulla. Laboriosam aspernatur tempora recusandae doloribus aperiam quas
+                nostrum fuga voluptates eveniet.</p>
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Odio temporibus minima doloribus fugiat tempore
+                reiciendis, impedit sequi. Inventore cum soluta, et vel sequi ex? Officiis pariatur ea perspiciatis
+                consequatur optio.</p>
+        </div>
+
+    </div>
+
+    <div class="text-s">
+        <h1>My Skills</h1>
+    </div>
+
+    <div class="skills">
+        <div class="container11 cont" id="box1">
+            <div class="img-container">
+                <img src="{{ url_for('static', filename='icon1.png') }}" alt="image" width="300px">
+            </div>
+            <div class="head">
+                <h1>Programming</h1>
+                <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Quos hic unde modi recusandae, voluptas
+                    repellendus quam atque cum nobis consectetur dolorem similique minima ratione! Fugiat consequatur
+                    quasi atque a molestias.</p>
+            </div>
+
+            <div class="button-container">
+                <button id="one">View More</button>
+            </div>
+        </div>
+        <div class="container22 cont" id="box2">
+            <div class="img-container">
+                <img src="{{ url_for('static', filename='icon2.png') }}" alt="image">
+            </div>
+            <div class="head">
+                <h1>Progress</h1>
+                <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Quos hic unde modi recusandae, voluptas
+                    repellendus quam atque cum nobis consectetur dolorem similique minima ratione! Fugiat consequatur
+                    quasi atque a molestias.</p>
+            </div>
+
+            <div class="button-container">
+                <button id="two">View More</button>
+            </div>
+
+        </div>
+        <div class="container33 cont" id="box3">
+            <div class="img-container">
+                <img src="{{ url_for('static', filename='icon3.png') }}" alt="image">
+            </div>
+            <div class="head">
+                <h1>Data Analysing</h1>
+                <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Quos hic unde modi recusandae, voluptas
+                    repellendus quam atque cum nobis consectetur dolorem similique minima ratione! Fugiat consequatur
+                    quasi atque a molestias.</p>
+            </div>
+
+            <div class="button-container">
+                <button id="three">View More</button>
+            </div>
+
+        </div>
+    </div>
+
+
+
+    <div class="programming-L">
+        <h1>Programming langugae</h1>
+    </div>
+
+    <div class="language">
+        <div class="programming-icon-container">
+            <img src="{{ url_for('static', filename='html-removebg-preview.png') }}" class="html" alt="image">
+        </div>
+        <div class="bar-container">
+            <div class="bar" id="html"></div>
+
+        </div>
+        <span class="increment">80%</span>
+    </div>
+    <div class="language">
+        <div class="programming-icon-container">
+            <img src="{{ url_for('static', filename='csss-removebg-preview.png') }}" class="css" alt="image">
+        </div>
+        <div class="bar-container">
+            <div class="bar" id="css"></div>
+
+        </div>
+        <span class="increment">70%</span>
+    </div>
+    <div class="language">
+        <div class="programming-icon-container">
+            <img src="{{ url_for('static', filename='cpp-removebg-preview.png') }}" class="cpp" alt="image">
+        </div>
+        <div class="bar-container">
+            <div class="bar" id="cpp"></div>
+
+        </div>
+        <span class="increment">68%</span>
+    </div>
+    <div class="language">
+        <div class="programming-icon-container">
+            <img src="{{ url_for('static', filename='js.png') }}" alt="image" class="js">
+        </div>
+        <div class="bar-container">
+            <div class="bar" id="js"></div>
+
+        </div>
+        <span class="increment">40%</span>
+    </div>
+    <div class="language">
+        <div class="programming-icon-container">
+            <img src="{{ url_for('static', filename='c.png') }}" alt="image" class="c">
+        </div>
+        <div class="bar-container">
+            <div class="bar" id="c"></div>
+
+        </div>
+        <span class="increment">70%</span>
+    </div>
+    <div class="language">
+        <div class="programming-icon-container">
+            <img src="{{ url_for('static', filename='python.png') }}" alt="image" class="python">
+        </div>
+        <div class="bar-container">
+            <div class="bar" id="python"></div>
+
+        </div>
+        <span class="increment">88%</span>
+    </div>
+    <div class="language">
+        <div class="programming-icon-container">
+            <img src="{{ url_for('static', filename='java-removebg-preview.png') }}" class="java" alt="image">
+        </div>
+        <div class="bar-container">
+            <div class="bar" id="java"></div>
+
+        </div>
+        <span class="increment">50%</span>
+    </div>
+    <div class="language">
+        <div class="programming-icon-container">
+            <img src="{{ url_for('static', filename='my.png') }}" class="mysql" alt="image">
+        </div>
+        <div class="bar-container">
+            <div class="bar" id="mysql"></div>
+
+        </div>
+        <span class="increment">90%</span>
+    </div>
+
+    <footer> <span id="hello">&copy; Thanks for Visiting my Portfolio Website</span></footer>
+
+
+
+
+    <script src="https://unpkg.com/typed.js@3.0.0/dist/typed.umd.js"></script>
+    <script>
+        function toggleMenu() {
+            document.getElementById("navLinks").classList.toggle("active");
+        }
+
+        var typed = new Typed('#element', {
+            strings: [' <span class="firstp">Full-Stack</span> Developer.</span>', '<span class="firstp">Software</span> Engineer.', '<span class="firstp">AI</span> Engineer', '<span class="firstp">Java</span> Expert'],
+            typeSpeed: 50,
+        });
+
+        let change_btn = document.getElementById("change");
+        let click = false
+        let boxes = document.querySelectorAll("cont");
+        let sun = `<i class="fa-solid fa-sun"></i>`;
+        let moon = `<i class="fa-solid fa-moon"></i>`
+        change_btn.innerHTML = sun;
+
+        change_btn.addEventListener("click", () => {
+            click = true;
+
+
+            if (change_btn.innerHTML == sun) {
+                change_btn.innerHTML = moon;
+                document.body.style.background = 'black';
+                document.body.style.color = 'white';
+                document.getElementById("box1").style.boxShadow = '0 0 20px #333';
+                document.getElementById("box2").style.boxShadow = '0 0 20px #333';
+                document.getElementById("box3").style.boxShadow = '0 0 20px #333';
+
+                document.getElementById("box1").style.background = '#333'
+                document.getElementById("box2").style.background = '#333'
+                document.getElementById("box3").style.background = '#333';
+                document.getElementById("hello").style.color = 'black'
+
+
+            } else {
+                change_btn.innerHTML = sun;
+                document.body.style.background = 'white';
+                document.body.style.color = 'black';
+                document.getElementById("box1").style.boxShadow = '0 0 20px #ccc';
+                document.getElementById("box2").style.boxShadow = '0 0 20px #ccc';
+                document.getElementById("box3").style.boxShadow = '0 0 20px #ccc';
+
+                document.getElementById("box1").style.background = 'white'
+                document.getElementById("box2").style.background = 'white'
+                document.getElementById("box3").style.background = 'white';
+                document.getElementById("hello").style.color = 'black'
+
+            }
+        });
+
+        document.getElementById("one").addEventListener("click", () => {
+            alert("The skills Section details will be added soon!")
+        })
+        document.getElementById("two").addEventListener("click", () => {
+            alert("The skills Section details will be added soon!")
+        })
+        document.getElementById("three").addEventListener("click", () => {
+            alert("The skills Section details will be added soon!")
+        })
+    </script>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    {% for category, message in messages %}
+    <script>
+        alert("{{ message }}");
+    </script>
+    {% endfor %}
+    {% endif %}
+    {% endwith %}
+
+</body>
+
+</html>

@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <title>About</title>
+    <style>
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .main {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 20vh;
+        }
+
+        .main span {
+            font-size: 50px;
+        }
+
+        @media (max-width:768px) {
+            .main #element {
+                font-size: 20px;
+            }
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            position: sticky;
+            top: 0;
+            width: 100%;
+            background: #0f172a;
+            color: white;
+            padding: 16px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 600;
+        }
+
+        /* DESKTOP LINKS */
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #38bdf8;
+        }
+
+        /* ===== HAMBURGER ===== */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .hamburger span {
+            width: 26px;
+            height: 3px;
+            background: white;
+            border-radius: 3px;
+        }
+
+        /* ===== MOBILE ===== */
+        @media(max-width:768px) {
+
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 70px;
+                right: 40px;
+                /* 🔥 KEY CHANGE: aligns unader icon */
+                width: 200px;
+                /* small dropdown box */
+                background: #0f172a;
+                flex-direction: column;
+                align-items: flex-start;
+                border-radius: 10px;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+                max-height: 0;
+                overflow: hidden;
+                transition: 0.3s ease;
+                overflow-y: auto;
+            }
+
+            .nav-links a {
+                padding: 12px 18px;
+                width: 100%;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            }
+
+            .nav-links a:last-child {
+                border-bottom: none;
+            }
+
+            .nav-links.active {
+                max-height: 260px;
+                padding: 10px 0;
+            }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6f9;
+        }
+
+        /* Section */
+        .about {
+            padding: 60px 10%;
+            background: white;
+        }
+
+        /* Container */
+        .about-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        /* Image */
+        .about-img img {
+            width: 400px;
+            border-radius: 12px;
+           
+        }
+
+        /* Content */
+        .about-content {
+            max-width: 500px;
+        }
+
+        .about-content h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .about-content h3 {
+            color: #007bff;
+            margin-bottom: 15px;
+        }
+
+        .about-content p {
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        /* Skills */
+        .skills {
+            margin-bottom: 20px;
+        }
+
+        .skills li {
+            list-style: none;
+            padding: 6px 0;
+        }
+
+        /* Button */
+        button {
+            padding: 12px 22px;
+            border: none;
+            background: #007bff;
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        /* Responsive */
+        @media(max-width:768px) {
+            .about-container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .about-img img {
+                width: 220px;
+            }
+
+          #hello {
+            font-size: 12px;
+          }
+        }
+         footer{
+           text-align: center;
+           box-shadow: 0 0 20px #ccc;
+           padding: 20px;
+           font-size: 23px;
+           position: sticky;
+           bottom: 0;
+           background: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="navbar">
+
+        <div class="logo">KaranPortfolio</div>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="/">Home</a>
+            <a href="/about">About</a>
+            <a href="/project">Projects</a>
+            <a href="/contact">Contact</a>
+        </nav>
+
+        <div class="hamburger" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+    </header>
+    <div class="main">
+        <span id="element"></span>
+    </div>
+    <script src="https://unpkg.com/typed.js@3.0.0/dist/typed.umd.js"></script>
+
+
+    <section class="about" id="about">
+        <div class="about-container">
+
+            <!-- Image -->
+            <div class="about-img">
+                <img src="{{ url_for('static', filename='coder-removebg-preview.png') }}" class="html" alt="image">
+            </div>
+
+            <!-- Content -->
+            <div class="about-content">
+                <h1>About Me</h1>
+                <h3>Full Stack Developer</h3>
+
+                <p>
+                    Hello! I'm Karan, a passionate full stack developer who loves building
+                    modern web applications. I enjoy working with HTML, CSS, JavaScript,
+                    Python, and databases to create useful and beautiful websites.
+                </p>
+
+                <!-- Skills -->
+                <ul class="skills">
+                    <li>HTML / CSS / JavaScript</li>
+                    <li>Python & Flask</li>
+                    <li>MySQL Database</li>
+                    <li>Responsive Web Design</li>
+                </ul>
+
+                <button onclick="showMessage()">Download Resume</button>
+            </div>
+
+        </div>
+    </section>
+
+     <footer> <span id="hello">&copy; Thanks for Visiting my Portfolio Website</span></footer>
+
+
+
+
+    <script>
+        function showMsg() {
+            alert("Resume download will be added soon!");
+        }
+    </script>
+
+
+
+    <script>
+        var typed = new Typed('#element', {
+            strings: [' Discover More About Me.', 'Learn programming language.', 'Web Development', 'Java Core/Advance'],
+            typeSpeed: 50,
+        });
+
+        function toggleMenu() {
+            document.getElementById("navLinks").classList.toggle("active");
+        }
+
+        function showMessage(){
+    alert("Resume download will be added soon!");
+}
+
+    </script>
+</body>
+
+</html>

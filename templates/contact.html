@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <title>Contact</title>
+    <style>
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+       .main-container{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        gap: 60px;
+        min-height: 80vh;
+       }
+           
+
+        h1 {
+            font-size: 50px;
+        }
+
+        form {
+
+            display: flex;
+            justify-content: center;
+            flex-direction: column;
+
+            width: 50%;
+            padding: 30px;
+            gap: 20px;
+            box-shadow: 0 0 24px #ccc;
+            border-radius: 10px;
+        }
+
+        form input {
+            padding: 5px;
+            font-size: 20px;
+        }
+
+        form label {
+            font-size: 30px;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .btn-container button {
+            font-size: 25px;
+            padding: 5px;
+            color: white;
+            background-color: black;
+            border: none;
+            border-radius: 5px;
+        }
+
+        .btn-container button:hover {
+            background: white;
+            color: black;
+            transition: 0.5s;
+        }
+
+        @media (max-width:768px) {
+            form {
+                width: 90%;
+            }
+
+            form input {
+                font-size: 12px;
+            }
+
+            form label {
+                font-size: 14px;
+            }
+
+            .btn-container button {
+                font-size: 15px;
+            }
+        }
+
+           /* ===== NAVBAR ===== */
+        .navbar {
+            position: sticky;
+            top: 0;
+            width: 100%;
+            background: #0f172a;
+            color: white;
+            padding: 16px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 600;
+        }
+
+        /* DESKTOP LINKS */
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #38bdf8;
+        }
+
+        /* ===== HAMBURGER ===== */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .hamburger span {
+            width: 26px;
+            height: 3px;
+            background: white;
+            border-radius: 3px;
+        }
+
+        /* ===== MOBILE ===== */
+        @media(max-width:768px) {
+
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 70px;
+                right: 40px;
+                /* 🔥 KEY CHANGE: aligns unader icon */
+                width: 200px;
+                /* small dropdown box */
+                background: #0f172a;
+                flex-direction: column;
+                align-items: flex-start;
+                border-radius: 10px;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+                max-height: 0;
+                overflow: hidden;
+                transition: 0.3s ease;
+                overflow-y: auto;
+            }
+
+            .nav-links a {
+                padding: 12px 18px;
+                width: 100%;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            }
+
+            .nav-links a:last-child {
+                border-bottom: none;
+            }
+
+            .nav-links.active {
+                max-height: 260px;
+                padding: 10px 0;
+            }
+
+              #hello {
+            font-size: 12px;
+          }
+        }
+
+
+         footer{
+           text-align: center;
+           box-shadow: 0 0 20px #ccc;
+           padding: 20px;
+           font-size: 23px;
+           position: sticky;
+           bottom: 0;
+           background: white;
+        }
+    </style>
+</head>
+
+<body>
+
+
+    <header class="navbar">
+
+        <div class="logo">KaranPortfolio</div>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="/">Home</a>
+            <a href="/about">About</a>
+            <a href="/project">Projects</a>
+            <a href="/contact">Contact</a>
+        </nav>
+
+        <div class="hamburger" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+    </header>
+
+
+<div class="main-container">
+    <form action="/" method="POST">
+        <span>Contact Us</span>
+        <label for="name">Name</label>
+        <input type="text" name="name" id="name">
+
+        <label for="email">Email address</label>
+        <input type="email" name="email" id="email">
+
+        <label for="message">Message</label>
+        <input type="text" name="message" id="message">
+
+        <div class="btn-container">
+            <button type="submit">Contact</button>
+        </div>
+    </form>
+    </div>
+
+     <footer> <span id="hello">&copy; Thanks for Visiting my Portfolio Website</span></footer>
+
+    <script>
+          function toggleMenu() {
+            document.getElementById("navLinks").classList.toggle("active");
+        }
+    </script>
+</body>
+
+</html>
